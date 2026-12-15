@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="frmTop" width="1280" height="50" titletext="frmTop">
+    <Layouts>
+      <Layout width="1280" height="50">
+        <Static id="staBg" left="0" top="0" right="0" bottom="0" cssclass="sta_TF_Bg"/>
+        <Static id="staLogo" taborder="0" text="AttendApp" left="0" top="0" cssclass="sta_TF_Logo" width="200" height="50" textAlign="center"/>
+        <Button id="btnMenuAttendCheck" taborder="1" text="TEXT(&quot;Menu.AttendCheck&quot;,&quot;출근 체크&quot;)" cssclass="btn_TF_MenuS" left="200" top="0" width="130" height="50" onclick="btnMenu_onclick"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[this.fvMenuUrl = {
+    "btnMenuAttendCheck": "Base::AttendCheck.xfdl"
+};
+
+this.btnMenu_onclick = function(obj:nexacro.Button, e:nexacro.ClickEventInfo)
+{
+    var objApp  = nexacro.getApplication();
+    var objWork = objApp.mainframe.vfrs.frmWork.form.divWork;
+    for (var sId in this.fvMenuUrl) {
+        var objBtn = this.components[sId];
+        if (objBtn) objBtn.set_cssclass(sId == obj.id ? "btn_TF_MenuS" : "btn_TF_Menu");
+    }
+    objWork.set_url(this.fvMenuUrl[obj.id]);
+};]]>
+    </Script>
+  </Form>
+</FDL>

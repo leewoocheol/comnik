@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AppVariables version="2.0">
+  <Datasets>
+    <Dataset id="gdsMenu">
+      <ColumnInfo>
+        <Column id="MENU_ID" type="STRING" size="32" description="메뉴 고유 식별자"/>
+        <Column id="MENU_NM" type="STRING" size="32" description="메뉴 표시명"/>
+        <Column id="MENU_URL" type="STRING" size="256" description="메뉴 선택 시 열 화면 경로"/>
+        <Column id="MENU_LV" type="STRING" size="16" description="메뉴 계층 레벨 (0: 최상위)"/>
+        <Column id="MENU_GROUP_ID" type="STRING" size="32" description="상위 Top 메뉴 ID (비어 있으면 Top 메뉴)"/>
+      </ColumnInfo>
+    </Dataset>
+    <Dataset id="gdsLocale">
+      <ColumnInfo>
+        <Column id="code" type="STRING" size="256"/>
+        <Column id="data" type="STRING" size="256"/>
+      </ColumnInfo>
+      <Rows>
+        <Row>
+          <Col id="code">en</Col>
+          <Col id="data">English</Col>
+        </Row>
+        <Row>
+          <Col id="code">ko</Col>
+          <Col id="data">한국어</Col>
+        </Row>
+      </Rows>
+    </Dataset>
+  </Datasets>
+  <Variables/>
+  <DataObjects/>
+</AppVariables>

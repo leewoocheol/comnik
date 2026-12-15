@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ENV version="2.1">
+  <Environment themeid="theme::NexaLAP" datatyperule="2.0" onload="Environment_onload" usestringresource="true" locale="ko_KR">
+    <ScreenDefinition>
+      <Screen id="Desktop_screen" type="desktop"/>
+    </ScreenDefinition>
+    <Variables/>
+    <Cookies/>
+  </Environment>
+  <Script type="xscript5.1"><![CDATA[
+  this.Environment_onload = function(obj:nexacro.Environment,e:nexacro.LoadEventInfo)
+  {
+      // If a locale is set on the Environment, put it in the "envlocale" HTTP request header.
+      // From then on, the locale value is sent under the "envlocale" key in the header of every HTTP request and is used for multilingual handling.
+      if (obj.locale) {
+          nexacro.setHTTPHeaderVariable("envlocale", String(obj.locale));
+      }
+
+      // If the NexaLAP runtime library is loaded and has init, call it to initialize.
+      // The NexaLAP Library is located at '<project path>\_extlib_\NexaLAP\NexaLAP.js' and holds the information needed to communicate with NexaLAP Server.
+      if (nexacro.NexaLAP && nexacro.NexaLAP.init) {
+          nexacro.NexaLAP.init();
+      }
+  };
+ ]]>
+  </Script>
+</ENV>

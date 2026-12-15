@@ -1,0 +1,11 @@
+# studio ignore files
+.DS_Store
+*.geninfo
+settings.json
+viewtemplate-status.json
+*.model
+*.bak
+# local-only
+.claude/settings.local.json
+.settings/datasource/datasource.config
+.settings/datasource/datasource.config

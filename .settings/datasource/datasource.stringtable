@@ -1,0 +1,19 @@
+{
+  "fields": [],
+  "Button": [
+    {
+      "type": "extradata",
+      "key": "Button.CheckIn"
+    },
+    {
+      "type": "extradata",
+      "key": "Button.CheckOut"
+    }
+  ],
+  "Menu": [
+    {
+      "type": "extradata",
+      "key": "Menu.AttendCheck"
+    }
+  ]
+}

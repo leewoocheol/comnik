@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="AttendCheck" width="1050" height="736" titletext="출근 체크">
+    <Layouts>
+      <Layout height="736" mobileorientation="landscape" width="1050">
+        <Button id="btnIn" taborder="0" cssclass="btn_WF_Search" text="TEXT(&quot;Button.CheckIn&quot;,&quot;출근&quot;)" left="10" top="10" width="140" height="40"/>
+        <Button id="btnOut" taborder="1" cssclass="btn_WF_Crud" text="TEXT(&quot;Button.CheckOut&quot;,&quot;퇴근&quot;)" left="btnIn:10" top="10" width="140" height="40"/>
+        <View id="Result" taborder="2" viewtype="Freeform" viewdataset="_dsattend_svcAttendSave_dsOutput" text="Result(1)" left="10" top="btnIn:10" right="10" height="38" fittocontents="height">
+          <Layouts>
+            <Layout type="horizontal" flexwrap="wrap">
+              <Static id="sta_WORK_DATE" taborder="0" text="근무일" cssclass="sta_WF_Label" left="0" top="0" width="140" height="38" _fieldid="WORK_DATE" _fieldcomptype="label"/>
+              <Static id="staworkDate" taborder="1" left="0" top="0" width="160" height="34" flexgrow="1" _fieldid="WORK_DATE" _fieldcomptype="comp"/>
+              <Panel id="pnlWorkDate" taborder="2" left="0" top="0" width="300" height="38" flexcrossaxisalign="center" flexgrow="1" horizontalgap="2" cssclass="pnl_WF_DetailBg" spacing="0px 2px 0px 0px" _fieldid="WORK_DATE" _fieldcomptype="panel">
+                <Contents>
+                  <PanelItem id="PanelItem_label" componentid="sta_WORK_DATE"/>
+                  <PanelItem id="PanelItem_comp_0" componentid="staworkDate"/>
+                </Contents>
+              </Panel>
+              <Static id="sta_ATTEND_TYPE" taborder="2" text="구분" cssclass="sta_WF_Label" left="0" top="0" width="140" height="38" _fieldid="ATTEND_TYPE" _fieldcomptype="label"/>
+              <Static id="staattendType" taborder="3" left="0" top="0" width="160" height="34" flexgrow="1" _fieldid="ATTEND_TYPE" _fieldcomptype="comp"/>
+              <Panel id="pnlAttendType" taborder="4" left="0" top="0" width="300" height="38" flexcrossaxisalign="center" flexgrow="1" horizontalgap="2" cssclass="pnl_WF_DetailBg" spacing="0px 2px 0px 0px" _fieldid="ATTEND_TYPE" _fieldcomptype="panel">
+                <Contents>
+                  <PanelItem id="PanelItem_label" componentid="sta_ATTEND_TYPE"/>
+                  <PanelItem id="PanelItem_comp_0" componentid="staattendType"/>
+                </Contents>
+              </Panel>
+              <Static id="sta_ATTEND_TIME" taborder="4" text="기록 시각" cssclass="sta_WF_Label" left="0" top="0" width="140" height="38" _fieldid="ATTEND_TIME" _fieldcomptype="label"/>
+              <Static id="staattendTime" taborder="5" left="0" top="0" width="160" height="34" flexgrow="1" _fieldid="ATTEND_TIME" _fieldcomptype="comp"/>
+              <Panel id="pnlAttendTime" taborder="6" left="0" top="0" width="300" height="38" flexcrossaxisalign="center" flexgrow="1" horizontalgap="2" cssclass="pnl_WF_DetailBg" spacing="0px 2px 0px 0px" _fieldid="ATTEND_TIME" _fieldcomptype="panel">
+                <Contents>
+                  <PanelItem id="PanelItem_label" componentid="sta_ATTEND_TIME"/>
+                  <PanelItem id="PanelItem_comp_0" componentid="staattendTime"/>
+                </Contents>
+              </Panel>
+            </Layout>
+          </Layouts>
+          <Objects/>
+          <Bind>
+            <BindItem id="bind_staworkDate" compid="staworkDate" propid="text" datasetid="_dsattend_svcAttendSave_dsOutput" columnid="WORK_DATE"/>
+            <BindItem id="bind_staattendType" compid="staattendType" propid="text" datasetid="_dsattend_svcAttendSave_dsOutput" columnid="ATTEND_TYPE"/>
+            <BindItem id="bind_staattendTime" compid="staattendTime" propid="text" datasetid="_dsattend_svcAttendSave_dsOutput" columnid="ATTEND_TIME"/>
+          </Bind>
+          <Script><![CDATA[this._fnViewOnLoad = function(objForm){/* Sets the view form reference so that functions declared in the view can access it */this._ownerForm = objForm;};]]>
+          </Script>
+        </View>
+        <View id="Master" taborder="3" viewtype="Grid" viewdataset="_dsattend_svcAttendSelect_dsOutput" text="Master(N)" left="10" top="Result:10" right="10" bottom="10">
+          <Layouts>
+            <Layout>
+              <Grid id="grdList" left="0" top="2" right="0" bottom="0" binddataset="_dsattend_svcAttendSelect_dsOutput" autofittype="col" cssclass="grd_WF_Detail" _fieldid="grdList" _fieldcomptype="comp">
+                <Formats>
+                  <Format id="default">
+                    <Columns>
+                      <Column size="100" band="body"/>
+                      <Column size="100" band="body"/>
+                      <Column size="100" band="body"/>
+                    </Columns>
+                    <Rows>
+                      <Row size="32" band="head"/>
+                      <Row size="32" band="body"/>
+                    </Rows>
+                    <Band id="head">
+                      <Cell id="cell_head_0_0_WORK_DATE" col="0" row="0" text="근무일"/>
+                      <Cell id="cell_head_1_0_IN_TIME" col="1" row="0" text="출근 시각"/>
+                      <Cell id="cell_head_2_0_OUT_TIME" col="2" row="0" text="퇴근 시각"/>
+                    </Band>
+                    <Band id="body">
+                      <Cell id="cell_body_0_0_WORK_DATE" col="0" row="0" text="bind:WORK_DATE" displaytype="normal" edittype="none"/>
+                      <Cell id="cell_body_1_0_IN_TIME" col="1" row="0" text="bind:IN_TIME" displaytype="normal" edittype="none"/>
+                      <Cell id="cell_body_2_0_OUT_TIME" col="2" row="0" text="bind:OUT_TIME" displaytype="normal" edittype="none"/>
+                    </Band>
+                  </Format>
+                </Formats>
+              </Grid>
+            </Layout>
+          </Layouts>
+          <Objects/>
+          <Script><![CDATA[this.cfn_FilterBtn_onclick = function(obj, e){let aComponents = this.components;for(let i = 0 ; i < aComponents.length ; i++){if(aComponents[i]._fieldcomptype == "filter"){aComponents[i].setSelectStatus(false);}}obj.setSelectStatus(true);};this._fnViewOnLoad = function(objForm){/* Sets the view form reference so that functions declared in the view can access it */this._ownerForm = objForm;this._sSearchFilterValue = "";this._sFilterValue = "";let aComponents = this.components;let oComp = null;for(let i = 0 ; i < aComponents.length ; i++){oComp = aComponents[i];if(oComp instanceof nexacro.Button){if(oComp._fieldcomptype == "filter"){oComp.addEventHandler("onclick",this.cfn_FilterBtn_onclick, this)}}}};]]>
+          </Script>
+        </View>
+      </Layout>
+    </Layouts>
+    <ViewGenerationInfo>
+      <ViewInfo viewid="Result">
+        <ModelInfo modelserviceid="attend" serviceid="svcAttendSave" modelid="dsOutput" datasetid="_dsattend_svcAttendSave_dsOutput" filepath=".model\svcAttendSave.model">
+          <Fields>
+            <Field comptype="static" id="WORK_DATE" used="true"/>
+            <Field comptype="static" id="ATTEND_TYPE" used="true"/>
+            <Field comptype="static" id="ATTEND_TIME" used="true"/>
+          </Fields>
+          <Components>
+            <Component id="sta_WORK_DATE" fields="WORK_DATE"/>
+            <Component id="staworkDate" fields="WORK_DATE"/>
+            <Component id="pnlWorkDate" fields="WORK_DATE"/>
+            <Component id="sta_ATTEND_TYPE" fields="ATTEND_TYPE"/>
+            <Component id="staattendType" fields="ATTEND_TYPE"/>
+            <Component id="pnlAttendType" fields="ATTEND_TYPE"/>
+            <Component id="sta_ATTEND_TIME" fields="ATTEND_TIME"/>
+            <Component id="staattendTime" fields="ATTEND_TIME"/>
+            <Component id="pnlAttendTime" fields="ATTEND_TIME"/>
+          </Components>
+        </ModelInfo>
+        <ViewTemplateInfo filepath="NexaLAP_BasePack/Freeform/FluidFreeformView.viewtemplate">
+          <Attribute id="layout" value="{&amp;quot;columnsize&amp;quot;:[300,300,300],&amp;quot;rowsize&amp;quot;:[38],&amp;quot;celllist&amp;quot;:[{&amp;quot;col&amp;quot;:0,&amp;quot;row&amp;quot;:0,&amp;quot;fieldlist&amp;quot;:[&amp;quot;WORK_DATE&amp;quot;]},{&amp;quot;col&amp;quot;:1,&amp;quot;row&amp;quot;:0,&amp;quot;fieldlist&amp;quot;:[&amp;quot;ATTEND_TYPE&amp;quot;]},{&amp;quot;col&amp;quot;:2,&amp;quot;row&amp;quot;:0,&amp;quot;fieldlist&amp;quot;:[&amp;quot;ATTEND_TIME&amp;quot;]}]}"/>
+          <Attribute id="fieldWidth" value="300"/>
+          <Attribute id="labelWidth" value="140"/>
+        </ViewTemplateInfo>
+      </ViewInfo>
+      <ViewInfo viewid="Master">
+        <ModelInfo modelserviceid="attend" serviceid="svcAttendSelect" modelid="dsOutput" datasetid="_dsattend_svcAttendSelect_dsOutput" filepath=".model\svcAttendSelect.model">
+          <Fields>
+            <Field id="WORK_DATE" used="true"/>
+            <Field id="IN_TIME" used="true"/>
+            <Field id="OUT_TIME" used="true"/>
+          </Fields>
+          <Components>
+            <Component id="grdList" fields="WORK_DATE,IN_TIME,OUT_TIME"/>
+          </Components>
+        </ModelInfo>
+        <ViewTemplateInfo filepath="NexaLAP_BasePack/Grid/FilterGridView.viewtemplate">
+          <Attribute id="gridlayout" value="{&amp;quot;columns&amp;quot;:[{&amp;quot;band&amp;quot;:&amp;quot;body&amp;quot;,&amp;quot;size&amp;quot;:100},{&amp;quot;band&amp;quot;:&amp;quot;body&amp;quot;,&amp;quot;size&amp;quot;:100},{&amp;quot;band&amp;quot;:&amp;quot;body&amp;quot;,&amp;quot;size&amp;quot;:100}],&amp;quot;rows&amp;quot;:[{&amp;quot;band&amp;quot;:&amp;quot;head&amp;quot;,&amp;quot;size&amp;quot;:32},{&amp;quot;band&amp;quot;:&amp;quot;body&amp;quot;,&amp;quot;size&amp;quot;:32}],&amp;quot;head&amp;quot;:[{&amp;quot;col&amp;quot;:0,&amp;quot;row&amp;quot;:0,&amp;quot;text&amp;quot;:&amp;quot;근무일&amp;quot;},{&amp;quot;col&amp;quot;:1,&amp;quot;row&amp;quot;:0,&amp;quot;text&amp;quot;:&amp;quot;출근 시각&amp;quot;},{&amp;quot;col&amp;quot;:2,&amp;quot;row&amp;quot;:0,&amp;quot;text&amp;quot;:&amp;quot;퇴근 시각&amp;quot;}],&amp;quot;body&amp;quot;:[{&amp;quot;col&amp;quot;:0,&amp;quot;row&amp;quot;:0,&amp;quot;field&amp;quot;:&amp;quot;WORK_DATE&amp;quot;},{&amp;quot;col&amp;quot;:1,&amp;quot;row&amp;quot;:0,&amp;quot;field&amp;quot;:&amp;quot;IN_TIME&amp;quot;},{&amp;quot;col&amp;quot;:2,&amp;quot;row&amp;quot;:0,&amp;quot;field&amp;quot;:&amp;quot;OUT_TIME&amp;quot;}]}"/>
+          <Attribute id="autofittype" value="col"/>
+          <Attribute id="UseFilterSearch" value="false"/>
+        </ViewTemplateInfo>
+      </ViewInfo>
+    </ViewGenerationInfo>
+    <Script type="xscript5.1"><![CDATA[]]>
+    </Script>
+    <Objects>
+      <Dataset id="_dsattend_svcAttendSelect_dsInput">
+        <ColumnInfo>
+          <Column id="WORK_DATE_FROM" type="STRING" size="10" description="근무일(부터)"/>
+          <Column id="WORK_DATE_TO" type="STRING" size="10" description="근무일(까지)"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+      <Dataset id="_dsattend_svcAttendSelect_dsOutput">
+        <ColumnInfo>
+          <Column id="WORK_DATE" type="STRING" size="10" description="근무일"/>
+          <Column id="IN_TIME" type="STRING" size="8" description="출근 시각"/>
+          <Column id="OUT_TIME" type="STRING" size="8" description="퇴근 시각"/>
+        </ColumnInfo>
+        <Rows/>
+      </Dataset>
+      <Dataset id="_dsattend_svcAttendSave_dsOutput">
+        <ColumnInfo>
+          <Column id="WORK_DATE" type="STRING" size="10" description="근무일"/>
+          <Column id="ATTEND_TYPE" type="STRING" size="3" description="구분"/>
+          <Column id="ATTEND_TIME" type="STRING" size="8" description="기록 시각"/>
+        </ColumnInfo>
+        <Rows/>
+      </Dataset>
+      <Dataset id="dsAttendIn">
+        <ColumnInfo>
+          <Column id="ATTEND_TYPE" type="STRING" size="3" description="구분"/>
+        </ColumnInfo>
+        <Rows>
+          <Row>
+            <Col id="ATTEND_TYPE">IN</Col>
+          </Row>
+        </Rows>
+      </Dataset>
+      <Dataset id="dsAttendOut">
+        <ColumnInfo>
+          <Column id="ATTEND_TYPE" type="STRING" size="3" description="구분"/>
+        </ColumnInfo>
+        <Rows>
+          <Row>
+            <Col id="ATTEND_TYPE">OUT</Col>
+          </Row>
+        </Rows>
+      </Dataset>
+      <Transaction id="Transaction00" alias="AttendSelect" servicemodel="attend::svcAttendSelect" serviceurl="NexaLAPServer::api/v1/execute">
+        <Contents><![CDATA[{
+    "inputdatasets": [
+        {
+            "modelid": "dsInput",
+            "datasetid": "_dsattend_svcAttendSelect_dsInput"
+        }
+    ],
+    "outputdatasets": [
+        {
+            "modelid": "dsOutput",
+            "datasetid": "_dsattend_svcAttendSelect_dsOutput"
+        }
+    ],
+    "arguments": []
+}]]>
+        </Contents>
+      </Transaction>
+      <Transaction id="Transaction01" alias="AttendCheckIn" servicemodel="attend::svcAttendSave" serviceurl="NexaLAPServer::api/v1/execute">
+        <Contents><![CDATA[{
+    "inputdatasets": [
+        {
+            "modelid": "dsInput",
+            "datasetid": "dsAttendIn"
+        }
+    ],
+    "outputdatasets": [
+        {
+            "modelid": "dsOutput",
+            "datasetid": "_dsattend_svcAttendSave_dsOutput"
+        }
+    ],
+    "arguments": []
+}]]>
+        </Contents>
+      </Transaction>
+      <Transaction id="Transaction02" alias="AttendCheckOut" servicemodel="attend::svcAttendSave" serviceurl="NexaLAPServer::api/v1/execute">
+        <Contents><![CDATA[{
+    "inputdatasets": [
+        {
+            "modelid": "dsInput",
+            "datasetid": "dsAttendOut"
+        }
+    ],
+    "outputdatasets": [
+        {
+            "modelid": "dsOutput",
+            "datasetid": "_dsattend_svcAttendSave_dsOutput"
+        }
+    ],
+    "arguments": []
+}]]>
+        </Contents>
+      </Transaction>
+    </Objects>
+    <Trigger>
+      <TriggerItem id="item0" triggertype="onload" triggerview="" triggerobj="" targetaction="Transaction00"/>
+      <TriggerItem id="item1" triggertype="onclick" triggerview="" triggerobj="btnIn" targetaction="Transaction01"/>
+      <TriggerItem id="item2" triggertype="onclick" triggerview="" triggerobj="btnOut" targetaction="Transaction02"/>
+      <TriggerItem id="item3" triggertype="Action Success" triggerview="" triggerobj="Transaction01" targetaction="Transaction00"/>
+      <TriggerItem id="item4" triggertype="Action Success" triggerview="" triggerobj="Transaction02" targetaction="Transaction00"/>
+    </Trigger>
+  </Form>
+</FDL>

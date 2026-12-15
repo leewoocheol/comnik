@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="frmWork" width="1280" height="670" titletext="frmWork">
+    <Layouts>
+      <Layout width="1280" height="670">
+        <Div id="divWork" taborder="0" left="0" top="0" right="0" bottom="0" url="Base::AttendCheck.xfdl"/>
+      </Layout>
+    </Layouts>
+  </Form>
+</FDL>

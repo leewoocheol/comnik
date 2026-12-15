@@ -1,0 +1,14 @@
+{
+  "contents": {
+    "en": {
+      "Button.CheckIn": "출근",
+      "Button.CheckOut": "퇴근",
+      "Menu.AttendCheck": "Attendance"
+    },
+    "ko": {
+      "Button.CheckIn": "출근",
+      "Button.CheckOut": "퇴근",
+      "Menu.AttendCheck": "출근 체크"
+    }
+  }
+}
